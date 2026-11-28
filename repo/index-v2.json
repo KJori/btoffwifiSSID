@@ -14,7 +14,7 @@
       }
     },
     "address": "https://raw.githubusercontent.com/KJori/btoffwifiSSID/fdroid/repo",
-    "timestamp": 1795866408000,
+    "timestamp": 1795866764000,
     "categories": {
       "Connectivity": {
         "name": {
@@ -299,16 +299,6 @@
                 "name": "/local.rbk/en-US/phoneScreenshots/3-empty-dark.png",
                 "sha256": "355af59ebd3b12b5c087073be909270bb1dc1a5541a4cfe69af11d243bf13f16",
                 "size": 134550
-              },
-              {
-                "name": "/local.rbk/en-US/phoneScreenshots/3-fullscreen.png",
-                "sha256": "5afcc0688b3977bba80fce14a206182b7c2a272fd06755bf2c063a5cad41e6c5",
-                "size": 36376
-              },
-              {
-                "name": "/local.rbk/en-US/phoneScreenshots/4-empty-dark.png",
-                "sha256": "65f6232802e003d16d7a5621f71485b737a296be445f70d789ced4c1cc3408a8",
-                "size": 197608
               }
             ]
           }

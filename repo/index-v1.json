@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1795866408000,
+    "timestamp": 1795866764000,
     "version": 20002,
     "name": "KJori apps",
     "icon": "icon.png",
@@ -59,9 +59,7 @@
           "phoneScreenshots": [
             "1-card-light.png",
             "2-card-dark.png",
-            "3-empty-dark.png",
-            "3-fullscreen.png",
-            "4-empty-dark.png"
+            "3-empty-dark.png"
           ]
         }
       }
