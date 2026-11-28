@@ -58,7 +58,8 @@ Package `local.btoffonwifi`, version 1.4. Android 7.0 or newer. No internet perm
   physical phone.
 
 ## Rebuild
-Needs JDK 17 (the tests: JDK 21) and an Android SDK with `build-tools;34.0.0` and `platforms;android-34`.
+Needs JDK 17 and an Android SDK with `build-tools;34.0.0` and `platforms;android-34`.
+The tests (`rtest/ci.sh`) also need JDK 21 and `platforms;android-36`.
 `ANDROID_SDK_ROOT=/path/to/sdk ./build.sh` writes `BtOffOnWifi.apk`.
 `signing/release.jks` is the signing key; a rebuilt APK only installs over the existing app
 if it is signed with the same key. `rtest/` holds the test suite (`rtest/ci.sh` after `./build.sh`).

@@ -25,7 +25,7 @@ jobs:
           cache-dependency-path: rtest/pom.xml
 
       - name: Android SDK packages
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0" "platforms;android-34" > /dev/null
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0" "platforms;android-34" "platforms;android-36" > /dev/null
 
       - name: Signing key
         env:

@@ -5,7 +5,9 @@ set -uo pipefail
 cd "$(dirname "$0")"
 ROOT="$(cd .. && pwd)"
 SDK="${ANDROID_SDK_ROOT:-$ROOT/sdk}"
-PLAT="$SDK/platforms/android-34/android.jar"
+# The tests compile and run against a newer platform than the app (android-34): Robolectric 4.16+
+# shadows refer to Android 15+ classes, and an android-34 jar on the class path breaks SDK 34 runs.
+PLAT="$SDK/platforms/android-36/android.jar"
 
 mvn -q -B dependency:copy-dependencies -DoutputDirectory=lib || exit 2
 # Some dependencies (androidx.test) are Android .aar archives: put their classes.jar on the path.
