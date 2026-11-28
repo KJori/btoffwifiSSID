@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
           cache: maven
           cache-dependency-path: rtest/pom.xml
 
@@ -81,7 +81,7 @@ jobs:
       - name: Install fdroidserver
         run: |
           python3 -m venv "$RUNNER_TEMP/fdroid-venv"
-          "$RUNNER_TEMP/fdroid-venv/bin/pip" install --quiet fdroidserver
+          "$RUNNER_TEMP/fdroid-venv/bin/pip" install --quiet fdroidserver==2.4.6
           echo "$RUNNER_TEMP/fdroid-venv/bin" >> "$GITHUB_PATH"
 
       - name: F-Droid repo (publishes on main with the release key, dry run elsewhere)

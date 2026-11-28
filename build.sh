@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the APK with the Android SDK command-line tools only (no Gradle, no libraries).
-# Needs: JDK 17, and an Android SDK with build-tools 34.0.0 and platforms;android-34.
+# Needs: JDK 21, and an Android SDK with build-tools 34.0.0 and platforms;android-34.
 set -euo pipefail
 SDK="${ANDROID_SDK_ROOT:-$PWD/sdk}"
 BT="$SDK/build-tools/34.0.0"

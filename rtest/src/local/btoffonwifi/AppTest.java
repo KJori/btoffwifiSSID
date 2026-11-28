@@ -49,7 +49,7 @@ import org.robolectric.shadows.ShadowSystemClock;
 import org.robolectric.shadows.ShadowWifiInfo;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = {24, 31, 34, 35})
+@Config(sdk = {24, 31, 34, 35, 36, 37})
 public class AppTest {
     /** Default leave wait (1 min). */
     private static final long GRACE = 60_000;
