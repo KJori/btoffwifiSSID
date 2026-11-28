@@ -1,0 +1,3 @@
+# Other apps in this F-Droid repo: "owner/repo package". fdroid/publish.sh adds the latest GitHub
+# release of each (its APK and fdroid-meta.tar.gz). The workflow runs daily, or by hand.
+KJori/rbk-app local.rbk

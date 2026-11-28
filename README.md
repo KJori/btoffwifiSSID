@@ -67,7 +67,10 @@ GitHub Actions (`.github/workflows/build.yml`) builds and tests every push. With
 repository secret `KEYSTORE_B64` (the keystore, base64-encoded) the APK is release-signed, and a
 push to `main` with a new `versionName` publishes it as a GitHub release.
 The same run adds the APK to the F-Droid repository on the `fdroid` branch, signed with the
-`FDROID_KEYSTORE_B64` secret. The screenshots in `fdroid/screenshots/` are cropped from the ones
+`FDROID_KEYSTORE_B64` secret. That repository also carries the apps listed in `fdroid/apps.txt`
+(now [Random Bonuskaart](https://github.com/KJori/rbk-app)): `fdroid/publish.sh` adds the latest
+GitHub release of each (its APK and `fdroid-meta.tar.gz`). The workflow also runs daily for that,
+or start it by hand (Actions, Build and test, Run workflow). The screenshots in `fdroid/screenshots/` are cropped from the ones
 `rtest/ScreenshotTest` renders on every build (pushed to the `screenshots` branch); refresh them
 after a visible UI change. `signing/` is kept out
 of the repository on purpose.

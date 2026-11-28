@@ -33,9 +33,40 @@ rm -rf "metadata/$APP/en-US/phoneScreenshots"                # screenshots, in f
 mkdir -p "metadata/$APP/en-US/phoneScreenshots"
 cp "$ROOT"/fdroid/screenshots/*.png "metadata/$APP/en-US/phoneScreenshots/"
 cp "$ROOT/fdroid/icon.png" repo/icons/icon.png               # repo icon
+
+# Other apps (fdroid/apps.txt: "owner/repo package" per line): the latest GitHub release of each,
+# its APK (signed by that repo's CI) and fdroid-meta.tar.gz (<package>.yml, <package>/en-US/...).
+AAPT2="${ANDROID_HOME:-$ROOT/sdk}/build-tools/34.0.0/aapt2"
+APPS="$APP"
+while read -r repo pkg _; do
+    case "$repo" in ''|'#'*) continue ;; esac
+    dl="$TMP/dl-$pkg"
+    mkdir -p "$dl"
+    if ! gh release download -R "$repo" --pattern '*.apk' --pattern 'fdroid-meta.tar.gz' -D "$dl" 2> "$dl/err"; then
+        echo "::warning title=F-Droid: $repo::No release to add yet ($(head -1 "$dl/err"))"
+        continue
+    fi
+    apk=$(ls "$dl"/*.apk | head -1)
+    got="" vc=""
+    read -r got vc < <("$AAPT2" dump badging "$apk" | sed -n "s/^package: name='\([^']*\)' versionCode='\([0-9]*\)'.*/\1 \2/p") || true
+    if [ "$got" != "$pkg" ] || [ -z "$vc" ]; then
+        echo "::error title=F-Droid: $repo::release APK is '$got', expected '$pkg'"
+        exit 1
+    fi
+    if tar -tzf "$dl/fdroid-meta.tar.gz" | grep -qvE "^(\./)?($pkg\.yml|$pkg(/.*)?|\./?)$"; then
+        echo "::error title=F-Droid: $repo::fdroid-meta.tar.gz holds files outside $pkg"
+        exit 1
+    fi
+    [ -e "repo/${pkg}_${vc}.apk" ] || cp "$apk" "repo/${pkg}_${vc}.apk"
+    rm -rf "metadata/$pkg" "metadata/$pkg.yml"
+    tar -xzf "$dl/fdroid-meta.tar.gz" -C metadata
+    echo "$repo: $pkg versionCode $vc"
+    APPS="$APPS $pkg"
+done < "$ROOT/fdroid/apps.txt"
+
 if git rev-parse -q --verify HEAD > /dev/null \
         && [ -z "$(git status --porcelain -- repo/*.apk repo/icons/icon.png metadata)" ]; then
-    echo "F-Droid repo is up to date (versionCode $VC, same metadata and icons)"
+    echo "F-Droid repo is up to date ($APPS: same APKs, metadata and icons)"
     exit 0
 fi
 
@@ -52,7 +83,8 @@ cat > config.yml <<EOF
 repo_url: https://raw.githubusercontent.com/KJori/btoffwifiSSID/fdroid/repo
 repo_name: KJori apps
 repo_description: >-
-  Apps built and signed by GitHub Actions from https://github.com/KJori/btoffwifiSSID
+  Apps by KJori, built and signed by GitHub Actions in their GitHub repositories
+  (btoffwifiSSID, rbk-app)
 archive_older: 0
 repo_icon: icon.png
 keystore: $TMP/repo.p12
@@ -71,11 +103,13 @@ rm -f config.yml icon.png
 
 echo "Repository contents:"
 ls repo
-grep -q "\"$APP\"" repo/index-v2.json || { echo "::error::$APP missing from index-v2.json"; exit 1; }
+for a in $APPS; do
+    grep -q "\"$a\"" repo/index-v2.json || { echo "::error::$a missing from index-v2.json"; exit 1; }
+done
 
-git add repo metadata
+git add -A repo metadata
 git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-    commit -q -m "F-Droid repo: $APP versionCode $VC"
+    commit -q -m "F-Droid repo: $(ls repo/*.apk | xargs -n1 basename | tr '\n' ' ')"
 if [ "${PUBLISH:-no}" = "yes" ]; then
     git push -q origin HEAD:refs/heads/fdroid
     echo "Published versionCode $VC to the fdroid branch"
