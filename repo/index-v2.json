@@ -14,7 +14,7 @@
       }
     },
     "address": "https://raw.githubusercontent.com/KJori/btoffwifiSSID/fdroid/repo",
-    "timestamp": 1795865630000,
+    "timestamp": 1795866408000,
     "categories": {
       "Connectivity": {
         "name": {
@@ -280,20 +280,25 @@
           "Money"
         ],
         "issueTracker": "https://github.com/KJori/rbk-app/issues",
-        "lastUpdated": 1795865629000,
+        "lastUpdated": 1795866407000,
         "sourceCode": "https://github.com/KJori/rbk-app",
         "screenshots": {
           "phone": {
             "en-US": [
               {
                 "name": "/local.rbk/en-US/phoneScreenshots/1-card-light.png",
-                "sha256": "d9d7b3e90dd559ce5f0174280bbf933d1632898ceae0f1561684acb45db2be88",
-                "size": 214846
+                "sha256": "c3e7f19202b647629fe73293258bd11dac4c5a26af3a1da42555cc2e4018a5d3",
+                "size": 151399
               },
               {
                 "name": "/local.rbk/en-US/phoneScreenshots/2-card-dark.png",
-                "sha256": "c9dd5535857c33983827bdf46549d1b64c79fadd8653ce4bb11d26dc399bed9a",
-                "size": 217618
+                "sha256": "21c400721fa4e2ffe730179337e00c36ff2f8d6c48adc374126d5a817cf6f57d",
+                "size": 154000
+              },
+              {
+                "name": "/local.rbk/en-US/phoneScreenshots/3-empty-dark.png",
+                "sha256": "355af59ebd3b12b5c087073be909270bb1dc1a5541a4cfe69af11d243bf13f16",
+                "size": 134550
               },
               {
                 "name": "/local.rbk/en-US/phoneScreenshots/3-fullscreen.png",
@@ -315,7 +320,7 @@
           "en-US": "Shows a shared, random Albert Heijn bonuskaart barcode, offline"
         },
         "description": {
-          "en-US": "Open the app and a bonuskaart barcode is on screen, ready to scan at the till.\n\nThe cards come from randombonuskaart.nl: a few bonuskaarten that everyone who uses the\nsite shares. \"Get cards\" fetches them once and stores them on the phone, so the app\nworks in the supermarket without internet.\n\n* A random cached card each time you open the app; \"Other card\" switches\n* \"Didn't work\" drops a card (and keeps it out of later refills; you can put it back)\n* Full brightness while a card is on screen; tap the card for a full-screen barcode\n* Only goes online when you tap \"Get cards\". No account, no tracking\n\nNot affiliated with Albert Heijn or randombonuskaart.nl."
+          "en-US": "Open the app and a bonuskaart barcode is on screen, ready to scan at the till.\n\nThe cards come from randombonuskaart.nl: a few bonuskaarten that everyone who uses the\nsite shares. \"Get cards\" fetches them once and stores them on the phone, so the app\nworks in the supermarket without internet.\n\n* A random cached card each time you open the app; \"Other card\" switches\n* \"Remove this card\" drops one that did not scan, until the next refill\n* Full brightness while a card is on screen\n* Only goes online when you tap \"Get cards\". No account, no tracking\n\nNot affiliated with Albert Heijn or randombonuskaart.nl."
         },
         "icon": {
           "en-US": {
@@ -327,6 +332,32 @@
         "preferredSigner": "4d2aabcc4dfb19fad8ca5a6fd2a7ee55c77990e145ffae2acba00b60643be220"
       },
       "versions": {
+        "f65ede07d2d2f0084cec6b43de20a498c4afc3a871fe69479d094ec33586b499": {
+          "added": 1795866407000,
+          "file": {
+            "name": "/local.rbk_2.apk",
+            "sha256": "f65ede07d2d2f0084cec6b43de20a498c4afc3a871fe69479d094ec33586b499",
+            "size": 38241
+          },
+          "manifest": {
+            "versionName": "1.1",
+            "versionCode": 2,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 34
+            },
+            "signer": {
+              "sha256": [
+                "4d2aabcc4dfb19fad8ca5a6fd2a7ee55c77990e145ffae2acba00b60643be220"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              }
+            ]
+          }
+        },
         "3ac835f33e6a49419f535ca94c233287299bd85f0b7dfa11a5aeeebcb76cd120": {
           "added": 1795865629000,
           "file": {

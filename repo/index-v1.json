@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1795865630000,
+    "timestamp": 1795866408000,
     "version": 20002,
     "name": "KJori apps",
     "icon": "icon.png",
@@ -43,8 +43,8 @@
       "categories": [
         "Money"
       ],
-      "suggestedVersionCode": "1",
-      "description": "Open the app and a bonuskaart barcode is on screen, ready to scan at the till.\n\nThe cards come from randombonuskaart.nl: a few bonuskaarten that everyone who uses the\nsite shares. \"Get cards\" fetches them once and stores them on the phone, so the app\nworks in the supermarket without internet.\n\n* A random cached card each time you open the app; \"Other card\" switches\n* \"Didn't work\" drops a card (and keeps it out of later refills; you can put it back)\n* Full brightness while a card is on screen; tap the card for a full-screen barcode\n* Only goes online when you tap \"Get cards\". No account, no tracking\n\nNot affiliated with Albert Heijn or randombonuskaart.nl.",
+      "suggestedVersionCode": "2",
+      "description": "Open the app and a bonuskaart barcode is on screen, ready to scan at the till.\n\nThe cards come from randombonuskaart.nl: a few bonuskaarten that everyone who uses the\nsite shares. \"Get cards\" fetches them once and stores them on the phone, so the app\nworks in the supermarket without internet.\n\n* A random cached card each time you open the app; \"Other card\" switches\n* \"Remove this card\" drops one that did not scan, until the next refill\n* Full brightness while a card is on screen\n* Only goes online when you tap \"Get cards\". No account, no tracking\n\nNot affiliated with Albert Heijn or randombonuskaart.nl.",
       "issueTracker": "https://github.com/KJori/rbk-app/issues",
       "license": "Unknown",
       "name": "Random Bonuskaart",
@@ -52,13 +52,14 @@
       "summary": "Shows a shared, random Albert Heijn bonuskaart barcode, offline",
       "added": 1795865629000,
       "packageName": "local.rbk",
-      "lastUpdated": 1795865629000,
+      "lastUpdated": 1795866407000,
       "localized": {
         "en-US": {
           "icon": "icon_73GcTlpTHZ6OjfPqm7kn9IVETn0Cl37F9CcDKuqHuCw=.png",
           "phoneScreenshots": [
             "1-card-light.png",
             "2-card-dark.png",
+            "3-empty-dark.png",
             "3-fullscreen.png",
             "4-empty-dark.png"
           ]
@@ -262,6 +263,26 @@
       }
     ],
     "local.rbk": [
+      {
+        "added": 1795866407000,
+        "apkName": "local.rbk_2.apk",
+        "hash": "f65ede07d2d2f0084cec6b43de20a498c4afc3a871fe69479d094ec33586b499",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "packageName": "local.rbk",
+        "sig": "4ecca1154d1732a8e77535e34c0cbb00",
+        "signer": "4d2aabcc4dfb19fad8ca5a6fd2a7ee55c77990e145ffae2acba00b60643be220",
+        "size": 38241,
+        "targetSdkVersion": 34,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ]
+        ],
+        "versionCode": 2,
+        "versionName": "1.1"
+      },
       {
         "added": 1795865629000,
         "apkName": "local.rbk_1.apk",

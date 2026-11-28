@@ -15,8 +15,8 @@ Description: |-
   works in the supermarket without internet.
 
   * A random cached card each time you open the app; "Other card" switches
-  * "Didn't work" drops a card (and keeps it out of later refills; you can put it back)
-  * Full brightness while a card is on screen; tap the card for a full-screen barcode
+  * "Remove this card" drops one that did not scan, until the next refill
+  * Full brightness while a card is on screen
   * Only goes online when you tap "Get cards". No account, no tracking
 
   Not affiliated with Albert Heijn or randombonuskaart.nl.

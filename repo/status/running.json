@@ -8,7 +8,7 @@
     "--pretty"
   ],
   "disabled": [],
-  "endTimestamp": 1795865633492,
+  "endTimestamp": 1795866411381,
   "failedBuilds": {},
   "jarsigner": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin/jarsigner",
   "keytool": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin/keytool",
@@ -25,14 +25,14 @@
     "local.rbk"
   ],
   "stages": {
-    "delete_disabled_builds": 1795865628073,
-    "index.make repo": 1795865630833,
-    "prepare_apps repo": 1795865629274,
-    "process_apks": 1795865628074,
-    "read_added_date_from_all_apks": 1795865629274,
-    "remove_apks": 1795865629273,
-    "scan_repo_files": 1795865629272
+    "delete_disabled_builds": 1795866406060,
+    "index.make repo": 1795866408613,
+    "prepare_apps repo": 1795866407349,
+    "process_apks": 1795866406061,
+    "read_added_date_from_all_apks": 1795866407349,
+    "remove_apks": 1795866407348,
+    "scan_repo_files": 1795866407347
   },
-  "startTimestamp": 1795865627000,
+  "startTimestamp": 1795866405000,
   "subcommand": "update"
 }
