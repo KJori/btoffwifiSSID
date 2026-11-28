@@ -18,12 +18,16 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          # 21 for the tests (Robolectric needs it for Android 16+); 17, listed last, stays the
+          # default for build.sh, because d8 from build-tools 34 crashes on JDK 21's javac output.
+          java-version: |
+            21
+            17
           cache: maven
           cache-dependency-path: rtest/pom.xml
 
       - name: Android SDK packages
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0" "platforms;android-34" > /dev/null
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0" "platforms;android-34" "platforms;android-36" > /dev/null
 
       - name: Signing key
         env:
@@ -42,7 +46,7 @@ jobs:
         run: ANDROID_SDK_ROOT="$ANDROID_HOME" ./build.sh
 
       - name: Run tests
-        run: ANDROID_SDK_ROOT="$ANDROID_HOME" rtest/ci.sh
+        run: JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH" ANDROID_SDK_ROOT="$ANDROID_HOME" rtest/ci.sh
 
       - name: Publish screenshots (screenshots branch)
         if: always() && hashFiles('rtest/screenshots/*.png') != ''
@@ -83,7 +87,7 @@ jobs:
       - name: Install fdroidserver
         run: |
           python3 -m venv "$RUNNER_TEMP/fdroid-venv"
-          "$RUNNER_TEMP/fdroid-venv/bin/pip" install --quiet fdroidserver
+          "$RUNNER_TEMP/fdroid-venv/bin/pip" install --quiet fdroidserver==2.4.6
           echo "$RUNNER_TEMP/fdroid-venv/bin" >> "$GITHUB_PATH"
 
       - name: F-Droid repo (publishes on main with the release key, dry run elsewhere)
