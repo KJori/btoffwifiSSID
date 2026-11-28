@@ -16,7 +16,11 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '21'
+          # 21 for the tests (Robolectric needs it for Android 16+); 17, listed last, stays the
+          # default for build.sh, because d8 from build-tools 34 crashes on JDK 21's javac output.
+          java-version: |
+            21
+            17
           cache: maven
           cache-dependency-path: rtest/pom.xml
 
@@ -40,7 +44,7 @@ jobs:
         run: ANDROID_SDK_ROOT="$ANDROID_HOME" ./build.sh
 
       - name: Run tests
-        run: ANDROID_SDK_ROOT="$ANDROID_HOME" rtest/ci.sh
+        run: JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH" ANDROID_SDK_ROOT="$ANDROID_HOME" rtest/ci.sh
 
       - name: Publish screenshots (screenshots branch)
         if: always() && hashFiles('rtest/screenshots/*.png') != ''
