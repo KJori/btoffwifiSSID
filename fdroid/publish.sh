@@ -67,8 +67,16 @@ while read -r repo pkg _; do
     APPS="$APPS $pkg"
 done < "$ROOT/fdroid/apps.txt"
 
+# fdroid update copies screenshots from metadata/ into repo/ but never deletes: drop ones that are gone.
+for a in $APPS; do
+    for f in "repo/$a/en-US/phoneScreenshots/"*.png; do
+        [ -e "$f" ] || continue
+        [ -e "metadata/$a/en-US/phoneScreenshots/${f##*/}" ] || rm "$f"
+    done
+done
+
 if git rev-parse -q --verify HEAD > /dev/null \
-        && [ -z "$(git status --porcelain -- repo/*.apk repo/icons/icon.png metadata)" ]; then
+        && [ -z "$(git status --porcelain -- repo/*.apk repo/icons/icon.png metadata $(printf 'repo/%s ' $APPS))" ]; then
     echo "F-Droid repo is up to date ($APPS: same APKs, metadata and icons)"
     exit 0
 fi
