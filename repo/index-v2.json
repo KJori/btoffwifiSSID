@@ -4,7 +4,7 @@
       "en-US": "KJori apps"
     },
     "description": {
-      "en-US": "Apps built and signed by GitHub Actions from https://github.com/KJori/btoffwifiSSID"
+      "en-US": "Apps by KJori, built and signed by GitHub Actions in their GitHub repositories (btoffwifiSSID, rbk-app)"
     },
     "icon": {
       "en-US": {
@@ -14,11 +14,16 @@
       }
     },
     "address": "https://raw.githubusercontent.com/KJori/btoffwifiSSID/fdroid/repo",
-    "timestamp": 1795120014000,
+    "timestamp": 1795865630000,
     "categories": {
       "Connectivity": {
         "name": {
           "en-US": "Connectivity"
+        }
+      },
+      "Money": {
+        "name": {
+          "en-US": "Money"
         }
       }
     }
@@ -262,6 +267,88 @@
               },
               {
                 "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "local.rbk": {
+      "metadata": {
+        "added": 1795865629000,
+        "categories": [
+          "Money"
+        ],
+        "issueTracker": "https://github.com/KJori/rbk-app/issues",
+        "lastUpdated": 1795865629000,
+        "sourceCode": "https://github.com/KJori/rbk-app",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/local.rbk/en-US/phoneScreenshots/1-card-light.png",
+                "sha256": "d9d7b3e90dd559ce5f0174280bbf933d1632898ceae0f1561684acb45db2be88",
+                "size": 214846
+              },
+              {
+                "name": "/local.rbk/en-US/phoneScreenshots/2-card-dark.png",
+                "sha256": "c9dd5535857c33983827bdf46549d1b64c79fadd8653ce4bb11d26dc399bed9a",
+                "size": 217618
+              },
+              {
+                "name": "/local.rbk/en-US/phoneScreenshots/3-fullscreen.png",
+                "sha256": "5afcc0688b3977bba80fce14a206182b7c2a272fd06755bf2c063a5cad41e6c5",
+                "size": 36376
+              },
+              {
+                "name": "/local.rbk/en-US/phoneScreenshots/4-empty-dark.png",
+                "sha256": "65f6232802e003d16d7a5621f71485b737a296be445f70d789ced4c1cc3408a8",
+                "size": 197608
+              }
+            ]
+          }
+        },
+        "name": {
+          "en-US": "Random Bonuskaart"
+        },
+        "summary": {
+          "en-US": "Shows a shared, random Albert Heijn bonuskaart barcode, offline"
+        },
+        "description": {
+          "en-US": "Open the app and a bonuskaart barcode is on screen, ready to scan at the till.\n\nThe cards come from randombonuskaart.nl: a few bonuskaarten that everyone who uses the\nsite shares. \"Get cards\" fetches them once and stores them on the phone, so the app\nworks in the supermarket without internet.\n\n* A random cached card each time you open the app; \"Other card\" switches\n* \"Didn't work\" drops a card (and keeps it out of later refills; you can put it back)\n* Full brightness while a card is on screen; tap the card for a full-screen barcode\n* Only goes online when you tap \"Get cards\". No account, no tracking\n\nNot affiliated with Albert Heijn or randombonuskaart.nl."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/local.rbk/en-US/icon_73GcTlpTHZ6OjfPqm7kn9IVETn0Cl37F9CcDKuqHuCw=.png",
+            "sha256": "ef719c4e5a531d9e8e8df3ea9bb927f485444e7d02977ec5f427032aea87b82c",
+            "size": 3642
+          }
+        },
+        "preferredSigner": "4d2aabcc4dfb19fad8ca5a6fd2a7ee55c77990e145ffae2acba00b60643be220"
+      },
+      "versions": {
+        "3ac835f33e6a49419f535ca94c233287299bd85f0b7dfa11a5aeeebcb76cd120": {
+          "added": 1795865629000,
+          "file": {
+            "name": "/local.rbk_1.apk",
+            "sha256": "3ac835f33e6a49419f535ca94c233287299bd85f0b7dfa11a5aeeebcb76cd120",
+            "size": 46579
+          },
+          "manifest": {
+            "versionName": "1.0",
+            "versionCode": 1,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 34
+            },
+            "signer": {
+              "sha256": [
+                "4d2aabcc4dfb19fad8ca5a6fd2a7ee55c77990e145ffae2acba00b60643be220"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
               }
             ]
           }

@@ -8,28 +8,31 @@
     "--pretty"
   ],
   "disabled": [],
-  "endTimestamp": 1795120017399,
+  "endTimestamp": 1795865633492,
   "failedBuilds": {},
-  "jarsigner": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64/bin/jarsigner",
-  "keytool": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-9/x64/bin/keytool",
+  "jarsigner": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin/jarsigner",
+  "keytool": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin/keytool",
   "needsUpdate": [
-    "local.btoffonwifi"
+    "local.btoffonwifi",
+    "local.rbk"
   ],
   "noPackages": [
-    "local.btoffonwifi"
+    "local.btoffonwifi",
+    "local.rbk"
   ],
   "noUpdateCheck": [
-    "local.btoffonwifi"
+    "local.btoffonwifi",
+    "local.rbk"
   ],
   "stages": {
-    "delete_disabled_builds": 1795120013163,
-    "index.make repo": 1795120014712,
-    "prepare_apps repo": 1795120014211,
-    "process_apks": 1795120013205,
-    "read_added_date_from_all_apks": 1795120014211,
-    "remove_apks": 1795120014210,
-    "scan_repo_files": 1795120014210
+    "delete_disabled_builds": 1795865628073,
+    "index.make repo": 1795865630833,
+    "prepare_apps repo": 1795865629274,
+    "process_apks": 1795865628074,
+    "read_added_date_from_all_apks": 1795865629274,
+    "remove_apks": 1795865629273,
+    "scan_repo_files": 1795865629272
   },
-  "startTimestamp": 1795120013000,
+  "startTimestamp": 1795865627000,
   "subcommand": "update"
 }

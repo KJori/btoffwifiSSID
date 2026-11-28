@@ -1,0 +1,22 @@
+Categories:
+  - Money
+License: Unknown
+SourceCode: https://github.com/KJori/rbk-app
+IssueTracker: https://github.com/KJori/rbk-app/issues
+
+AutoName: Random Bonuskaart
+Name: Random Bonuskaart
+Summary: Shows a shared, random Albert Heijn bonuskaart barcode, offline
+Description: |-
+  Open the app and a bonuskaart barcode is on screen, ready to scan at the till.
+
+  The cards come from randombonuskaart.nl: a few bonuskaarten that everyone who uses the
+  site shares. "Get cards" fetches them once and stores them on the phone, so the app
+  works in the supermarket without internet.
+
+  * A random cached card each time you open the app; "Other card" switches
+  * "Didn't work" drops a card (and keeps it out of later refills; you can put it back)
+  * Full brightness while a card is on screen; tap the card for a full-screen barcode
+  * Only goes online when you tap "Get cards". No account, no tracking
+
+  Not affiliated with Albert Heijn or randombonuskaart.nl.
