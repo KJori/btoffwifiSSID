@@ -34,32 +34,35 @@ mkdir -p "metadata/$APP/en-US/phoneScreenshots"
 cp "$ROOT"/fdroid/screenshots/*.png "metadata/$APP/en-US/phoneScreenshots/"
 cp "$ROOT/fdroid/icon.png" repo/icons/icon.png               # repo icon
 
-# Other apps (fdroid/apps.txt: "owner/repo package" per line): the latest GitHub release of each,
-# its APK (signed by that repo's CI) and fdroid-meta.tar.gz (<package>.yml, <package>/en-US/...).
+# Other apps (fdroid/apps.txt: "owner/repo package" per line), built here from the newest commit on
+# their default branch and signed with this repository's app key (signing/release.jks), so they need
+# no secrets of their own. A versionCode already in the repo is not rebuilt. Listing: fdroid/<package>.yml
+# from the app repo, icon and screenshots from its "screenshots" branch (rendered by its own CI).
 AAPT2="${ANDROID_HOME:-$ROOT/sdk}/build-tools/34.0.0/aapt2"
 APPS="$APP"
 while read -r repo pkg _; do
     case "$repo" in ''|'#'*) continue ;; esac
-    dl="$TMP/dl-$pkg"
-    mkdir -p "$dl"
-    if ! gh release download -R "$repo" --pattern '*.apk' --pattern 'fdroid-meta.tar.gz' -D "$dl" 2> "$dl/err"; then
-        echo "::warning title=F-Droid: $repo::No release to add yet ($(head -1 "$dl/err"))"
-        continue
+    src="$TMP/src-$pkg"
+    git clone -q --depth 1 "https://github.com/$repo.git" "$src"
+    vc=$(grep -o 'android:versionCode="[0-9]*"' "$src/app/AndroidManifest.xml" | grep -o '[0-9]*')
+    if [ ! -e "repo/${pkg}_${vc}.apk" ]; then
+        (cd "$src" && KEYSTORE="$ROOT/signing/release.jks" KEYSTORE_PASS="${KEYSTORE_PASS:-btoffonwifi}" \
+            ANDROID_SDK_ROOT="${ANDROID_HOME:-$ROOT/sdk}" ./build.sh)
+        apk=$(ls "$src"/*.apk | head -1)
+        got=""
+        read -r got _ < <("$AAPT2" dump badging "$apk" | sed -n "s/^package: name='\([^']*\)'.*/\1/p") || true
+        if [ "$got" != "$pkg" ]; then
+            echo "::error title=F-Droid: $repo::built APK is '$got', expected '$pkg'"
+            exit 1
+        fi
+        cp "$apk" "repo/${pkg}_${vc}.apk"
     fi
-    apk=$(ls "$dl"/*.apk | head -1)
-    got="" vc=""
-    read -r got vc < <("$AAPT2" dump badging "$apk" | sed -n "s/^package: name='\([^']*\)' versionCode='\([0-9]*\)'.*/\1 \2/p") || true
-    if [ "$got" != "$pkg" ] || [ -z "$vc" ]; then
-        echo "::error title=F-Droid: $repo::release APK is '$got', expected '$pkg'"
-        exit 1
+    rm -rf "metadata/$pkg" && mkdir -p "metadata/$pkg/en-US/phoneScreenshots"
+    cp "$src/fdroid/$pkg.yml" "metadata/$pkg.yml"
+    if git clone -q --depth 1 -b screenshots "https://github.com/$repo.git" "$TMP/shots-$pkg" 2>/dev/null; then
+        cp "$TMP/shots-$pkg/icon.png" "metadata/$pkg/en-US/icon.png" 2>/dev/null || true
+        cp "$TMP/shots-$pkg"/[0-9]-*.png "metadata/$pkg/en-US/phoneScreenshots/" 2>/dev/null || true
     fi
-    if tar -tzf "$dl/fdroid-meta.tar.gz" | grep -qvE "^(\./)?($pkg\.yml|$pkg(/.*)?|\./?)$"; then
-        echo "::error title=F-Droid: $repo::fdroid-meta.tar.gz holds files outside $pkg"
-        exit 1
-    fi
-    [ -e "repo/${pkg}_${vc}.apk" ] || cp "$apk" "repo/${pkg}_${vc}.apk"
-    rm -rf "metadata/$pkg" "metadata/$pkg.yml"
-    tar -xzf "$dl/fdroid-meta.tar.gz" -C metadata
     echo "$repo: $pkg versionCode $vc"
     APPS="$APPS $pkg"
 done < "$ROOT/fdroid/apps.txt"
