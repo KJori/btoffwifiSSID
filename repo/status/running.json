@@ -8,31 +8,34 @@
     "--pretty"
   ],
   "disabled": [],
-  "endTimestamp": 1795866766795,
+  "endTimestamp": 1796643870597,
   "failedBuilds": {},
   "jarsigner": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin/jarsigner",
   "keytool": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin/keytool",
   "needsUpdate": [
     "local.btoffonwifi",
+    "local.health",
     "local.rbk"
   ],
   "noPackages": [
     "local.btoffonwifi",
+    "local.health",
     "local.rbk"
   ],
   "noUpdateCheck": [
     "local.btoffonwifi",
+    "local.health",
     "local.rbk"
   ],
   "stages": {
-    "delete_disabled_builds": 1795866761765,
-    "index.make repo": 1795866764150,
-    "prepare_apps repo": 1795866762977,
-    "process_apks": 1795866761766,
-    "read_added_date_from_all_apks": 1795866762977,
-    "remove_apks": 1795866762976,
-    "scan_repo_files": 1795866762975
+    "delete_disabled_builds": 1796643863006,
+    "index.make repo": 1796643867426,
+    "prepare_apps repo": 1796643864586,
+    "process_apks": 1796643863006,
+    "read_added_date_from_all_apks": 1796643864585,
+    "remove_apks": 1796643864585,
+    "scan_repo_files": 1796643864584
   },
-  "startTimestamp": 1795866761000,
+  "startTimestamp": 1796643862000,
   "subcommand": "update"
 }

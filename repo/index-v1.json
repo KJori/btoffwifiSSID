@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1795866764000,
+    "timestamp": 1796643867000,
     "version": 20002,
     "name": "KJori apps",
     "icon": "icon.png",
@@ -35,6 +35,32 @@
             "3_timer_light.png",
             "4_arriving_dark.png",
             "5_setup_light.png"
+          ]
+        }
+      }
+    },
+    {
+      "categories": [
+        "Sports & Health"
+      ],
+      "suggestedVersionCode": "1",
+      "description": "The phone side of trainingsched, a household health app you run yourself (as a Home Assistant\napp or in Docker).\n\n* Photo of a meal in one tap: from the app, a home-screen shortcut or a Quick Settings tile\n* Photos are kept on the phone until your server is in reach, then sent by themselves\n* The next two weeks of your plan, shown even without a connection\n* Pairs with your server by scanning a QR code; talks to nothing else\n\nNeeds a trainingsched server: https://github.com/KJori/trainingsched",
+      "issueTracker": "https://github.com/KJori/trainingsched-android/issues",
+      "license": "Unknown",
+      "name": "Health",
+      "sourceCode": "https://github.com/KJori/trainingsched-android",
+      "summary": "Meal photos in one tap and your training plan, for your own trainingsched server",
+      "added": 1796643864000,
+      "packageName": "local.health",
+      "lastUpdated": 1796643864000,
+      "localized": {
+        "en-US": {
+          "icon": "icon_e8WNv66TYP4puCSbMgHJh5R53b1kLo8NYAcuMiraCPY=.png",
+          "phoneScreenshots": [
+            "1-plan-light.png",
+            "2-plan-dark.png",
+            "3-away-waiting.png",
+            "4-not-paired.png"
           ]
         }
       }
@@ -258,6 +284,32 @@
         ],
         "versionCode": 3,
         "versionName": "1.2"
+      }
+    ],
+    "local.health": [
+      {
+        "added": 1796643864000,
+        "apkName": "local.health_1.apk",
+        "hash": "c84599371ab8dd1bae77ddad1e1add0d283ab121cc0f1f9b9f7f35cf2fee9308",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "packageName": "local.health",
+        "sig": "4ecca1154d1732a8e77535e34c0cbb00",
+        "signer": "4d2aabcc4dfb19fad8ca5a6fd2a7ee55c77990e145ffae2acba00b60643be220",
+        "size": 46441,
+        "targetSdkVersion": 34,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ]
+        ],
+        "versionCode": 1,
+        "versionName": "1.0"
       }
     ],
     "local.rbk": [

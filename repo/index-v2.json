@@ -14,7 +14,7 @@
       }
     },
     "address": "https://raw.githubusercontent.com/KJori/btoffwifiSSID/fdroid/repo",
-    "timestamp": 1795866764000,
+    "timestamp": 1796643867000,
     "categories": {
       "Connectivity": {
         "name": {
@@ -24,6 +24,11 @@
       "Money": {
         "name": {
           "en-US": "Money"
+        }
+      },
+      "Sports & Health": {
+        "name": {
+          "en-US": "Sports & Health"
         }
       }
     }
@@ -267,6 +272,91 @@
               },
               {
                 "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "local.health": {
+      "metadata": {
+        "added": 1796643864000,
+        "categories": [
+          "Sports & Health"
+        ],
+        "issueTracker": "https://github.com/KJori/trainingsched-android/issues",
+        "lastUpdated": 1796643864000,
+        "sourceCode": "https://github.com/KJori/trainingsched-android",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/local.health/en-US/phoneScreenshots/1-plan-light.png",
+                "sha256": "5f4b192129ff5e985e34403c3b4d9291db6dd230ce9d811da25a66297d5ed1fb",
+                "size": 182251
+              },
+              {
+                "name": "/local.health/en-US/phoneScreenshots/2-plan-dark.png",
+                "sha256": "66f2a7414dc5c9d6a5eda173eb0d7a9df79ec21733ed86642d7baf10d6424ce4",
+                "size": 185527
+              },
+              {
+                "name": "/local.health/en-US/phoneScreenshots/3-away-waiting.png",
+                "sha256": "c25f98d81dbb943c03126962d3653cd3b992dc0477ceb1491242c15e9242778f",
+                "size": 198486
+              },
+              {
+                "name": "/local.health/en-US/phoneScreenshots/4-not-paired.png",
+                "sha256": "df91e755a472a1dac06992396cb3479049598d84e514bc12b95c51cedb1b3ac6",
+                "size": 76506
+              }
+            ]
+          }
+        },
+        "name": {
+          "en-US": "Health"
+        },
+        "summary": {
+          "en-US": "Meal photos in one tap and your training plan, for your own trainingsched server"
+        },
+        "description": {
+          "en-US": "The phone side of trainingsched, a household health app you run yourself (as a Home Assistant\napp or in Docker).\n\n* Photo of a meal in one tap: from the app, a home-screen shortcut or a Quick Settings tile\n* Photos are kept on the phone until your server is in reach, then sent by themselves\n* The next two weeks of your plan, shown even without a connection\n* Pairs with your server by scanning a QR code; talks to nothing else\n\nNeeds a trainingsched server: https://github.com/KJori/trainingsched"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/local.health/en-US/icon_e8WNv66TYP4puCSbMgHJh5R53b1kLo8NYAcuMiraCPY=.png",
+            "sha256": "7bc58dbfae9360fe29b8249b3201c9879479ddbd642e8f0d60072e322ada08f6",
+            "size": 10590
+          }
+        },
+        "preferredSigner": "4d2aabcc4dfb19fad8ca5a6fd2a7ee55c77990e145ffae2acba00b60643be220"
+      },
+      "versions": {
+        "c84599371ab8dd1bae77ddad1e1add0d283ab121cc0f1f9b9f7f35cf2fee9308": {
+          "added": 1796643864000,
+          "file": {
+            "name": "/local.health_1.apk",
+            "sha256": "c84599371ab8dd1bae77ddad1e1add0d283ab121cc0f1f9b9f7f35cf2fee9308",
+            "size": 46441
+          },
+          "manifest": {
+            "versionName": "1.0",
+            "versionCode": 1,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 34
+            },
+            "signer": {
+              "sha256": [
+                "4d2aabcc4dfb19fad8ca5a6fd2a7ee55c77990e145ffae2acba00b60643be220"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
               }
             ]
           }
