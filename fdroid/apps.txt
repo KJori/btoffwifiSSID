@@ -2,3 +2,4 @@
 # default branch (signed with this repo's app key) when its versionCode is new. Runs on every push
 # here, daily, or by hand (Actions, Build and test, Run workflow).
 KJori/rbk-app local.rbk
+KJori/trainingsched-android local.health
